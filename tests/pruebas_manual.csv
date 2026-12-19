@@ -1,0 +1,4 @@
+id_prueba,tipo,entrada,resultado_esperado,estado_actual,evidencia
+TC-01,valida,datos_sinteticos/muestra_valida.fasta,APROBADO_CONTRATO,PENDIENTE,
+TC-02,invalida,datos_sinteticos/vacio_o_cabecera_rota.fasta,FAIL_FAST_EXIT_2,PENDIENTE,
+TC-03,limite,data/raw/example_dna.fa,AISLADO_LIMITE_O_RECHAZADO,PENDIENTE,

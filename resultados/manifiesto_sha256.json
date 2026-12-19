@@ -1,0 +1,27 @@
+{
+  "generado_utc": "2026-12-19T23:08:49.610644+00:00",
+  "directorio_base": "D:/DOCTORADO/MOD1/BIOINFORMATICA/Sesion11_Salinas_Sanchez_Efrain/proyecto_fasta_qc/data/raw",
+  "total_archivos": 4,
+  "archivos": [
+    {
+      "archivo": "chimpanzee.txt",
+      "bytes": 3258260,
+      "sha256": "c2617f43f3552c36ed535ab63d2ed97cf3257b0ee7d0207af0378e109e706f32"
+    },
+    {
+      "archivo": "dog.txt",
+      "bytes": 1667375,
+      "sha256": "f3b58d6efc407d3ada103b59389aab5f2a54165cee52a5d4a3bced7086797c46"
+    },
+    {
+      "archivo": "example_dna.fa",
+      "bytes": 3099,
+      "sha256": "961f639dbdfdb9f23095760287b8d34aeaa3f9f255e870aa9aa0308a3dc2dc48"
+    },
+    {
+      "archivo": "human.txt",
+      "bytes": 5547716,
+      "sha256": "82794876b4687104f431142f60c0e5ef2c1903ff0f95ddf71be4043f3e5b506f"
+    }
+  ]
+}

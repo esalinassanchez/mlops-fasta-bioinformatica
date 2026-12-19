@@ -1,0 +1,53 @@
+# Entornos virtuales y paquetes
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+build/
+dist/
+archive.zip
+
+# Cachés de Python y pruebas
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Streamlit y editores
+.streamlit/secrets.toml
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Datos crudos (Kaggle: human.txt, chimpanzee.txt, dog.txt) y procesados pesados
+data/raw/*.txt
+data/raw/*.fa
+data/raw/*.fasta
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+
+# Artefactos binarios/generados pesados (ajusta si quieres subir el modelo o métricas)
+resultados/*.joblib
+resultados/*.pkl
+resultados/*.log
+resultados/*.png
+resultados/*.jpg
+resultados/*.jpeg
+# Si deseas que el docente vea el JSON/CSV de auditoría sin reentrenar, comenta estas dos líneas:
+resultados/metricas.json
+resultados/auditoria_docente.json
+resultados/revision_humana.csv
+
+# Carpetas temporales de pruebas o descargas locales
+temp_audit/
+tmp/
+*.tmp

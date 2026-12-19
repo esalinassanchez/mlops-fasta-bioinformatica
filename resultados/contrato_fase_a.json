@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-19T23:08:49.812363+00:00",
+  "archivo": "D:\\DOCTORADO\\MOD1\\BIOINFORMATICA\\Sesion11_Salinas_Sanchez_Efrain\\proyecto_fasta_qc\\data\\raw\\example_dna.fa",
+  "sha256_archivo": "961f639dbdfdb9f23095760287b8d34aeaa3f9f255e870aa9aa0308a3dc2dc48",
+  "integridad_manifiesto": "sha256_ok",
+  "formato": "fasta",
+  "min_len": 20,
+  "politica_n": "aislar",
+  "total_registros": 2,
+  "aprobados_contrato": 2,
+  "aislados_limite": 0,
+  "rechazados": 0,
+  "contrato_aprobado": true
+}
