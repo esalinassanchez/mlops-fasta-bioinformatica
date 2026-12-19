@@ -27,22 +27,16 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Datos crudos (Kaggle: human.txt, chimpanzee.txt, dog.txt) y procesados pesados
-data/raw/*.txt
-data/raw/*.fa
-data/raw/*.fasta
-data/raw/*.csv
-data/processed/*.csv
+# Datos procesados pesados (data/raw/ queda habilitado para subir los .txt de Kaggle)
 data/processed/*.parquet
 
-# Artefactos binarios/generados pesados (ajusta si quieres subir el modelo o métricas)
+# Artefactos generados durante la corrida (se recrean con run.py)
 resultados/*.joblib
 resultados/*.pkl
 resultados/*.log
 resultados/*.png
 resultados/*.jpg
 resultados/*.jpeg
-# Si deseas que el docente vea el JSON/CSV de auditoría sin reentrenar, comenta estas dos líneas:
 resultados/metricas.json
 resultados/auditoria_docente.json
 resultados/revision_humana.csv
