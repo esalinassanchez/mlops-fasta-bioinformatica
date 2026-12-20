@@ -70,28 +70,38 @@ Sesion11_Salinas_Sanchez_Efrain/
 
 ## Ejecución
 
-### Evaluación rápida para el docente (sin descargas externas)
+> **Recomendación de entorno:** Ejecuta todo desde **PowerShell** (evita diferencias de sintaxis al activar `.venv` y resolver rutas). Puedes descomprimir el `.zip` recibido o clonar el repositorio desde `https://github.com/esalinassanchez/mlops-fasta-bioinformatica` y entrar a su carpeta raíz.
 
-Diseñada para validar el entregable en menos de 2 minutos usando únicamente las muestras incluidas en el ZIP y generando evidencia verificable:
+### Evaluación recomendada (dashboard interactivo · PowerShell)
 
-```bash
+1. Preparar entorno e instalar dependencias:
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python run.py --modo docente
+.\.venv\Scripts\Activate.ps1
+pip install -r .\requirements.txt
 ```
 
+2. Lanzar primero la ejecución interactiva (recomendada para revisar Fases A, B y C en pantalla):
+
+```powershell
+python .\run.py --modo docente
+```
+
+- **Alternativa sin interfaz (auditoría y entrenamiento en lote):** `python .\run.py --modo docente --sin-app`
 - **Salida esperada:** `resultados/evaluacion_docente.log`, `resultados/auditoria_docente.json` y estado de `pytest`.
-- **Nota:** los archivos pesados de Kaggle (`data/raw/*.txt`, `archive.zip`) no se incluyen en el ZIP final; si se desea entrenar el pipeline completo, colócalos en `data/raw/` y usa la sección siguiente.
+- **Reproducibilidad offline:** los archivos base en `data/raw/` (`human.txt`, `chimpanzee.txt`, `dog.txt`, `example_dna.fa`) están habilitados en `.gitignore` para correr sin descargas externas; los paquetes pesados temporales (`archive.zip`, `.venv`, cachés) permanecen excluidos.
 
 ### Ejecución completa y por fases (revisión por pares / CLI / Web)
 
 | Modalidad | Comando | Propósito |
 | :--- | :--- | :--- |
-| **Flujo único** | `python run.py --fase all` | Ejecuta el pipeline end-to-end (recomendado para pares). |
-| **Manifiesto SHA-256** | `python src/manifiesto.py --input-dir data/raw` | Registra integridad de archivos de entrada. |
-| **Contrato Fase A** | `python src/contrato_fase_a.py --input data/raw/human.txt --formato kaggle` | Valida formato, alfabeto y longitudes (*fail-fast*). |
-| **Entrenamiento** | `python src/entrenar_fasta.py --input data/raw/human.txt --out resultados/` | Deduplica, entrena *baseline* vs. *k-mers* y guarda métricas. |
-| **Inferencia CLI** | `python src/cli_fasta.py --fasta datos_sinteticos/muestra_valida.fasta --modelo resultados/modelo_fasta.joblib` | Evalúa un FASTA por consola con estado QC/HITL. |
-| **Cliente Web** | `streamlit run src/app_fasta.py` | Interfaz interactiva de inferencia, probabilidades y bitácora. |
+| **Dashboard docente** | `python .\run.py --modo docente` | **Recomendado:** abre el flujo interactivo completo. |
+| **Lote sin UI** | `python .\run.py --modo docente --sin-app` | Ejecuta auditoría y entrenamiento sin abrir Streamlit. |
+| **Flujo único** | `python .\run.py --fase all` | Ejecuta el pipeline end-to-end (recomendado para pares). |
+| **Manifiesto SHA-256** | `python .\src\manifiesto.py --input-dir data/raw` | Registra integridad de archivos de entrada. |
+| **Contrato Fase A** | `python .\src\contrato_fase_a.py --input data/raw/human.txt --formato kaggle` | Valida formato, alfabeto y longitudes (*fail-fast*). |
+| **Entrenamiento** | `python .\src\entrenar_fasta.py --input data/raw/human.txt --out resultados/` | Deduplica, entrena *baseline* vs. *k-mers* y guarda métricas. |
+| **Inferencia CLI** | `python .\src\cli_fasta.py --fasta datos_sinteticos/muestra_valida.fasta --modelo resultados/modelo_fasta.joblib` | Evalúa un FASTA por consola con estado QC/HITL. |
+| **Cliente Web** | `streamlit run .\src\app_fasta.py` | Interfaz interactiva de inferencia, probabilidades y bitácora. |
 | **Pruebas automáticas** | `pytest -q` | Verifica casos válidos, inválidos y límites. |

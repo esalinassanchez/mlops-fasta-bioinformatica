@@ -1,7 +1,7 @@
 {
-  "timestamp_utc": "2026-12-19T23:08:49.812363+00:00",
-  "archivo": "D:\\DOCTORADO\\MOD1\\BIOINFORMATICA\\Sesion11_Salinas_Sanchez_Efrain\\proyecto_fasta_qc\\data\\raw\\example_dna.fa",
-  "sha256_archivo": "961f639dbdfdb9f23095760287b8d34aeaa3f9f255e870aa9aa0308a3dc2dc48",
+  "timestamp_utc": "2026-12-19T23:45:31.654776+00:00",
+  "archivo": "D:\\DOCTORADO\\MOD1\\BIOINFORMATICA\\test\\mlops-fasta-bioinformatica\\data\\raw\\example_dna.fa",
+  "sha256_archivo": "a85a5dc4860606741eaf77606543216d5fe16526019aeee28432a1007b502b36",
   "integridad_manifiesto": "sha256_ok",
   "formato": "fasta",
   "min_len": 20,

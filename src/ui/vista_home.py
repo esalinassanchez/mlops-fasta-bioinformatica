@@ -26,7 +26,7 @@ def render_home(auditoria: dict) -> None:
         )
     with col_perfil:
         st.markdown(
-            f'<div class="card"><div class="card-kicker">Autoría Académica</div>'
+            f'<div class="card"><div class="card-kicker">Doctorante:</div>'
             f'<div class="card-title">{PERFIL["nombre"]}</div>'
             f'<p class="card-copy"><strong>{PERFIL["programa"]}</strong><br/>'
             f'{PERFIL["institucion"]}<br/>{PERFIL["ubicacion"]}</p>'
