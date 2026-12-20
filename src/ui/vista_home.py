@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from src.ui.referencia_clases import render_bloque_especies_y_clases
 from src.ui.tema import render_info_card
 
 PERFIL = {
@@ -72,4 +73,19 @@ def render_home(auditoria: dict) -> None:
         '<p class="card-copy">Evaluación de 1 o varias secuencias FASTA y guardado de decisiones.</p></div>'
         "</div>",
         unsafe_allow_html=True,
+    )
+
+    st.divider()
+    st.markdown("### Especies en `data/raw/` y Clases Codificadas (Referencia)")
+    st.caption(
+        "human.txt (base), chimpanzee.txt y dog.txt (pruebas de domain shift). "
+        "Las etiquetas 0–6 son referencia del dataset y no constituyen diagnóstico clínico."
+    )
+    cols = st.columns(3, gap="medium")
+    cols[0].metric("Base principal", "human.txt", "Entrenamiento / QC")
+    cols[1].metric("Shift cercano", "chimpanzee.txt", "~0.8806 conf. (n=500)")
+    cols[2].metric("Shift lejano", "dog.txt", "~0.7302 conf. (n=500)")
+
+    render_bloque_especies_y_clases(
+        "Ver tabla de especies (humanos, chimpancés, perros) y glosario de clases 0–6"
     )

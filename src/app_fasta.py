@@ -10,6 +10,7 @@ if str(_RAIZ) not in sys.path:
     sys.path.insert(0, str(_RAIZ))
 
 from src.ui.datos_io import cargar_json_seguro  # noqa: E402
+from src.ui.referencia_clases import render_bloque_especies_y_clases  # noqa: E402
 from src.ui.tema import SECCIONES, inyectar_tema, render_menu_superior  # noqa: E402
 from src.ui.vista_fase_a import render_fase_a  # noqa: E402
 from src.ui.vista_fase_b import render_fase_b  # noqa: E402
@@ -38,6 +39,8 @@ def main() -> None:
         umbral_conf = st.slider("Confianza mínima", 0.10, 0.99, 0.70, 0.01)
         umbral_margen = st.slider("Margen mínimo", 0.00, 0.90, 0.15, 0.01)
         min_len = st.number_input("Longitud mínima (pb)", min_value=1, max_value=5000, value=20)
+        st.divider()
+        render_bloque_especies_y_clases("Referencia especies y clases (0–6)")
 
     seccion = render_menu_superior(st.session_state["seccion_activa"])
     st.session_state["seccion_activa"] = seccion

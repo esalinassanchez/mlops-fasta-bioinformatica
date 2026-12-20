@@ -7,6 +7,7 @@ import streamlit as st
 
 from src.features_adn import VALID_BASES, calcular_rasgos_composicionales, limpiar_secuencia
 from src.ui.datos_io import cargar_modelo_cached, parsear_fasta_texto, predecir_lote
+from src.ui.referencia_clases import formatear_clase, render_bloque_especies_y_clases
 from src.ui.tema import render_metric_card
 
 
@@ -23,7 +24,10 @@ def render_fase_c(
         return
 
     estimador, clases, alg = cargar_modelo_cached(str(ruta_modelo), ruta_modelo.stat().st_mtime)
-    st.caption(f"Modelo activo: **{alg}** · Clases: `{clases}`")
+    st.caption(
+        f"Modelo activo: **{alg}** · Clases: `{clases}` · "
+        "Etiquetas de referencia del dataset (no diagnóstico clínico)."
+    )
 
     col_in, col_out = st.columns([1.05, 1.15], gap="large")
     with col_in:
@@ -61,6 +65,7 @@ def render_fase_c(
                         {
                             "id": r["id"],
                             "prediccion": p,
+                            "clase_referencia": formatear_clase(p, clases),
                             "confianza": round(float(c), 4),
                             "margen": round(float(m), 4),
                             "gc_pct": round(rasgos[1] * 100, 2),
@@ -72,7 +77,7 @@ def render_fase_c(
                     r0 = filas[0]
                     render_metric_card(
                         f"Categoría · {r0['id']}",
-                        str(r0["prediccion"]),
+                        r0["clase_referencia"],
                         f"Confianza {r0['confianza']} · {r0['estado_qc']}",
                     )
                 st.dataframe(pd.DataFrame(filas), use_container_width=True)
@@ -81,11 +86,29 @@ def render_fase_c(
     if not ruta_cola.exists():
         st.info(f"Aún no existe `{ruta_cola}`.")
         return
+
     df_cola = pd.read_csv(ruta_cola)
     if "decision_experto" not in df_cola.columns:
         df_cola["decision_experto"] = ""
-    editado = st.data_editor(df_cola, use_container_width=True, num_rows="dynamic")
+
+    col_clase = next(
+        (c for c in ("prediccion", "clase_predicha", "clase") if c in df_cola.columns),
+        None,
+    )
+    df_vista = df_cola.copy()
+    if col_clase is not None and "clase_referencia" not in df_vista.columns:
+        df_vista.insert(
+            df_vista.columns.get_loc(col_clase) + 1,
+            "clase_referencia",
+            df_vista[col_clase].apply(lambda x: formatear_clase(x, clases) if pd.notna(x) else ""),
+        )
+
+    editado = st.data_editor(df_vista, use_container_width=True, num_rows="dynamic")
     if st.button("Guardar decisiones HITL"):
         ruta_cola.parent.mkdir(parents=True, exist_ok=True)
-        editado.to_csv(ruta_cola, index=False, encoding="utf-8")
+        a_guardar = editado.drop(columns=["clase_referencia"], errors="ignore")
+        a_guardar.to_csv(ruta_cola, index=False, encoding="utf-8")
         st.success(f"Guardado en `{ruta_cola}`.")
+
+    st.divider()
+    render_bloque_especies_y_clases("Glosario de clases (0–6) y contexto de especies para HITL")
