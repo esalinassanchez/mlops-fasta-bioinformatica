@@ -61,4 +61,4 @@
 
 - **Resultado:** **APROBADO CON OBSERVACIONES CERRADAS**
 - **Observaciones abiertas:** Ninguna (0).
-- **Firma / conformidad del revisor:** `[NOMBRE DEL REVISOR]` — `2026-12-19`
+- **Firma / conformidad del revisor:** `Katia Luz Mansilla Arce` — `2026-12-19`
